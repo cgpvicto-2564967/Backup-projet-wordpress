@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: POEditor.com\n"
+"Project-Id-Version: Traduction code site\n"
+"Language: en-ca\n"
+
+#: 
+msgid "Aperçu"
+msgstr "Preview"
+
+#: 
+msgid "Nom"
+msgstr "Name"
+
+#: 
+msgid "Détails"
+msgstr "Details"
+
+#: 
+msgid "Personnage(s)"
+msgstr "Character(s)"
+
+#: 
+msgid "Oeuvres concernant des personnages 3D pouvant être animés."
+msgstr "Items concerning 3D characters that can be animated."
+
+#: 
+msgid "Petite créature malicieuse vivant dans les cavernes sous la terre. Modèle 3D avec très peu de polygones (environ 2000 triangles) et peu de textures à faible résolution. Idéal pour être instancié à grand nombre et en faire une armée. Muni d'une armature, ce modèle peut être animé."
+msgstr "Small, mischievous creature living in underground caves. A 3D model with a very low polygon count (around 2,000 triangles) and low-resolution textures. Ideal for instancing in large numbers to form an army. Equipped with a rig (or armature), this model can be animated."
+
+#: 
+msgid "Chevalier"
+msgstr "Knight"
+
+#: 
+msgid "Chevalier humain equipé d'une épée et d'un bouclier. Modèle 3D avec très peu de polygones (environ 2000 triangles) et peu de textures à faible résolution. Idéal pour être instancié à grand nombre et en faire une armée. Muni d'une armature, ce modèle peut être animé."
+msgstr "Human knight equipped with a sword and shield. A 3D model with a very low polygon count (around 2,000 triangles) and low-resolution textures. Ideal for instancing in large numbers to form an army. Equipped with a rig (or armature), this model can be animated."
+
+#: 
+msgid "Orc nomade sauvage errant la surface de la terre à la recherche de nouvelles victimes. Modèle de héro avec environ 40000 triangles conçu pour être un personnage jouable ou un boss d'un jeu. Muni d'une armature, ce modèle peut être animé."
+msgstr "Wild nomadic orc wandering the surface of the earth in search of new victims. A hero model with around 40,000 triangles designed to be a playable character or a game boss. Equipped with a rig (or armature), this model can be animated."
+
+#: 
+msgid "Mais Pourquoi?"
+msgstr "But Why?"
+
+#: 
+msgid "Il a décidé de quitter. Vers de plus grands horizons. Mais Pourquoi?"
+msgstr "He decided to leave. Toward greater horizons. But why?"
+
+#: 
+msgid "Objet(s)"
+msgstr "Object(s)"
+
+#: 
+msgid "Oeuvres concernant des objets 3D pouvant être placé dans des scènes ou bien utilisés par des personnages."
+msgstr "Works concerning 3D objects that can be placed in scenes or used by characters."
+
+#: 
+msgid "Arbre Mort"
+msgstr "Dead Tree"
+
+#: 
+msgid "Modèle 3D d'un arbre mort fantaisie noire. Générateur Geometry Node pouvant générer plusieurs sortes."
+msgstr "3D model of a dark fantasy dead tree. Geometry Nodes generator capable of producing multiple variations."
+
+#: 
+msgid "Environnement(s)"
+msgstr "Environment(s)"
+
+#: 
+msgid "Oeuvres concernant des environnements 3D dans lesquels des personnages peuvent se déplacer et des objets peuvent y être placés."
+msgstr "Works concerning 3D environments in which characters can move around and objects can be placed."
+
+#: 
+msgid "Pont"
+msgstr "Bridge"
+
+#: 
+msgid "Rendu 3D d'une scène dans Unreal Engine où un dragon a attaqué un village viking."
+msgstr "3D render of a scene in Unreal Engine where a dragon has attacked a viking village."
+

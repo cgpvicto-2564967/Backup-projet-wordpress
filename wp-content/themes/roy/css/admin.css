@@ -1,0 +1,5 @@
+/*Empêcher les images de prendre trop de place*/
+.imagePreview {
+    max-width: 100px;
+    height: auto;
+}

@@ -1,0 +1,18 @@
+#tableauShortcode{
+    border-radius: 16px;
+    /*
+    Ces 2 règles proviennent de chatgpt (06/10/2026) pour que border-radius fonctionne
+    overflow: hidden pour que les cellules ne cachent pas les coins arrondis du tableau
+    border-collapse: separate pour que les cellules aient des bordures séparées du tableau
+     */
+    overflow: hidden;
+    border-collapse: separate;
+
+    box-shadow: -2px 4px black;
+}
+
+#tableauShortcode th {
+    background-color: lightgrey;
+    font-weight: bolder;
+    color: black;
+}

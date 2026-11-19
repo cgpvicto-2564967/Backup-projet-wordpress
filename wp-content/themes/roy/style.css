@@ -1,0 +1,43 @@
+/*
+ATTENTION: Wordpress lit ce premier commentaire et utilises ses informations
+Theme Name: roy
+Template: blocksy
+Author: Nicolas Roy
+Version: 1.0.0
+Text domain: nroy-localisation
+*/
+
+/*body {*/
+/*    !* Grosse bordure pour voir si ca marche *!*/
+/*    !* Attention: il faut aussi ajouter une fonction dans functions.php *!*/
+/*    border: 5px solid red;*/
+/*}*/
+
+.card-content {
+    box-shadow:
+            -8px 8px 0px 0px rgb(127, 0, 0, 1),
+            -16px 16px 16px 0px rgba(63, 0, 0, 0.75),
+            0px 0px 0px 1px rgba(0, 0, 0, 1) !important;
+
+    border: solid !important;
+    border-width: 1px !important;
+    border-radius: 16px !important;
+    border-color: rgba(191, 191, 191, 1) !important;
+
+    background-color: rgba(0, 0, 0, 1) !important;
+}
+
+.card-content * {
+    color: rgba(191, 191, 191, 1) !important;
+}
+
+.debug {
+    color: red;
+}
+
+.imagePreview {
+    height: 400px;
+    width: auto;
+    /*Aide de chatgpt pour trouver cette règle*/
+    object-fit: contain;
+}

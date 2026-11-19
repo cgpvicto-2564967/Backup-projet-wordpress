@@ -1,0 +1,4 @@
+<?php
+/* Mode maintenance actif */
+$upgrading = time();
+?>
