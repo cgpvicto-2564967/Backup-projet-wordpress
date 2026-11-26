@@ -29,11 +29,10 @@ function nroy_creer_page_gestion()
         $nb_trucs_a_afficher = 0;
 
         $table_oeuvres = $wpdb->prefix . 'nroy_oeuvres';
-        $requete_personnages = "SELECT nom, photo, description, id, categorie_id
+        $requete_oeuvres = "SELECT nom, photo, description, id, categorie_id
                 FROM $table_oeuvres
-                WHERE categorie_id = 1
-                ORDER BY id ASC";
-        $resultat_personnages = $wpdb->get_results( $requete_personnages );
+                ORDER BY categorie_id ASC, id ASC";
+        $resultat_oeuvres = $wpdb->get_results( $requete_oeuvres );
         array_push($erreurs_sql, $wpdb->last_error);
         $nb_trucs_a_afficher += $wpdb->num_rows;
 
@@ -43,22 +42,6 @@ function nroy_creer_page_gestion()
                             ORDER BY id ASC";
         $resultat_categories = $wpdb->get_results($requete_categories);
         array_push($erreurs_sql, $wpdb->last_error);
-
-        $requete_objets = "SELECT nom, photo, description, id, categorie_id
-                FROM $table_oeuvres
-                WHERE categorie_id = 2
-                ORDER BY id ASC";
-        $resultat_objets = $wpdb->get_results( $requete_objets );
-        array_push($erreurs_sql, $wpdb->last_error);
-        $nb_trucs_a_afficher += $wpdb->num_rows;
-
-        $requete_environnements = "SELECT nom, photo, description, id, categorie_id
-                FROM $table_oeuvres
-                WHERE categorie_id = 3
-                ORDER BY id ASC";
-        $resultat_environnements = $wpdb->get_results( $requete_environnements );
-        array_push($erreurs_sql, $wpdb->last_error);
-        $nb_trucs_a_afficher += $wpdb->num_rows;
 
         $il_y_a_une_erreur = false;
 
@@ -74,7 +57,7 @@ function nroy_creer_page_gestion()
         {
         if ($nb_trucs_a_afficher != 0)
         {
-        $iterateur = 0;
+        $iterateur = 1;
         foreach( $resultat_categories as $categorie )
         {
             // Afficher les données içi:
@@ -91,31 +74,9 @@ function nroy_creer_page_gestion()
                 </thead>
                 <tbody>
                 <?php
-                if ($iterateur == 0)
+                foreach($resultat_oeuvres as $enregistrement)
                 {
-                    foreach($resultat_personnages as $enregistrement)
-                    {
-                        echo "<tr>";
-                        echo "<td>". __(htmlspecialchars($enregistrement->nom), "nroy-localisation"). "</td>";
-                        echo "<td>". "<img class='imagePreview' src='../../../".htmlspecialchars($enregistrement->photo)."'></td>";
-                        echo "<td>". __($enregistrement->description, "nroy-localisation"). "</td>";
-                        echo "</tr>";
-                    }
-                }
-                elseif ($iterateur == 1)
-                {
-                    foreach($resultat_objets as $enregistrement)
-                    {
-                        echo "<tr>";
-                        echo "<td>". __(htmlspecialchars($enregistrement->nom), "nroy-localisation"). "</td>";
-                        echo "<td>". "<img class='imagePreview' src='../../../".htmlspecialchars($enregistrement->photo)."'></td>";
-                        echo "<td>". __($enregistrement->description, "nroy-localisation"). "</td>";
-                        echo "</tr>";
-                    }
-                }
-                elseif ($iterateur == 2)
-                {
-                    foreach($resultat_environnements as $enregistrement)
+                    if ($enregistrement->categorie_id == $categorie->id)
                     {
                         echo "<tr>";
                         echo "<td>". __(htmlspecialchars($enregistrement->nom), "nroy-localisation"). "</td>";

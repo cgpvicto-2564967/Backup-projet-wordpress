@@ -12,11 +12,10 @@ function nroy_items_shortcode(){
     global $wpdb;
     $code_html = "";
     $table_oeuvres = $wpdb->prefix . 'nroy_oeuvres';
-    $requete_personnages = "SELECT nom, photo, description, id, categorie_id
+    $requete_oeuvres = "SELECT nom, photo, description, id, categorie_id
                 FROM $table_oeuvres
-                WHERE categorie_id = 1
-                ORDER BY id ASC";
-    $resultat_personnages = $wpdb->get_results( $requete_personnages );
+                ORDER BY categorie_id ASC, id ASC";
+    $resultat_oeuvres = $wpdb->get_results( $requete_oeuvres );
 
     $table_categories = $wpdb->prefix. 'nroy_categories';
     $requete_categories = "SELECT id, nom, description
@@ -25,17 +24,17 @@ function nroy_items_shortcode(){
                             LIMIT 3";
     $resultat_categories = $wpdb->get_results($requete_categories);
 
-    $requete_objets = "SELECT nom, photo, description, id, categorie_id
-                FROM $table_oeuvres
-                WHERE categorie_id = 2
-                ORDER BY id ASC";
-    $resultat_objets = $wpdb->get_results( $requete_objets );
-
-    $requete_environnements = "SELECT nom, photo, description, id, categorie_id
-                FROM $table_oeuvres
-                WHERE categorie_id = 3
-                ORDER BY id ASC";
-    $resultat_environnements = $wpdb->get_results( $requete_environnements );
+//    $requete_objets = "SELECT nom, photo, description, id, categorie_id
+//                FROM $table_oeuvres
+//                WHERE categorie_id = 2
+//                ORDER BY id ASC";
+//    $resultat_objets = $wpdb->get_results( $requete_objets );
+//
+//    $requete_environnements = "SELECT nom, photo, description, id, categorie_id
+//                FROM $table_oeuvres
+//                WHERE categorie_id = 3
+//                ORDER BY id ASC";
+//    $resultat_environnements = $wpdb->get_results( $requete_environnements );
 
     // Vérification de l'erreur SQL
     $erreur_sql = $wpdb->last_error;
@@ -55,36 +54,37 @@ function nroy_items_shortcode(){
                                 <th>".__("Détails", "nroy-localisation")."</th>
                             </tr>";
                 // Je ne peux pas faire htmlspecialchars pour la description sinon ça brise les charactères spéciaux de mes traductions et donc elles ne se font pas
-                if ($iterateur == 0){
-                    foreach( $resultat_personnages as $enregistrement ){
+                foreach( $resultat_oeuvres as $enregistrement ){
+                    if ($enregistrement->categorie_id == $categorie->id)
+                    {
                         $code_html = $code_html . "
-                            <tr>
-                                <td>". __(htmlspecialchars($enregistrement->nom), "nroy-localisation"). "</td>
-                                <td>". "<img class='imagePreview' src='../../../".htmlspecialchars($enregistrement->photo)."'></td>
-                                <td>". __($enregistrement->description, "nroy-localisation"). "</td>
-                            </tr>";
+                        <tr>
+                            <td>". __(htmlspecialchars($enregistrement->nom), "nroy-localisation"). "</td>
+                            <td>". "<img class='imagePreview' src='../../../".htmlspecialchars($enregistrement->photo)."'></td>
+                            <td>". __($enregistrement->description, "nroy-localisation"). "</td>
+                        </tr>";
                     }
                 }
-                elseif ($iterateur == 1){
-                    foreach( $resultat_objets as $enregistrement ){
-                        $code_html = $code_html . "
-                            <tr>
-                                <td>". __(htmlspecialchars($enregistrement->nom), "nroy-localisation"). "</td>
-                                <td>". "<img class='imagePreview' src='../../../".htmlspecialchars($enregistrement->photo)."'></td>
-                                <td>". __($enregistrement->description, "nroy-localisation"). "</td>
-                            </tr>";
-                    }
-                }
-                elseif ($iterateur == 2){
-                    foreach( $resultat_environnements as $enregistrement ){
-                        $code_html = $code_html . "
-                            <tr>
-                                <td>". __(htmlspecialchars($enregistrement->nom), "nroy-localisation"). "</td>
-                                <td>". "<img class='imagePreview' src='../../../".htmlspecialchars($enregistrement->photo)."'></td>
-                                <td>". __($enregistrement->description, "nroy-localisation"). "</td>
-                            </tr>";
-                    }
-                }
+//                elseif ($iterateur == 1){
+//                    foreach( $resultat_objets as $enregistrement ){
+//                        $code_html = $code_html . "
+//                            <tr>
+//                                <td>". __(htmlspecialchars($enregistrement->nom), "nroy-localisation"). "</td>
+//                                <td>". "<img class='imagePreview' src='../../../".htmlspecialchars($enregistrement->photo)."'></td>
+//                                <td>". __($enregistrement->description, "nroy-localisation"). "</td>
+//                            </tr>";
+//                    }
+//                }
+//                elseif ($iterateur == 2){
+//                    foreach( $resultat_environnements as $enregistrement ){
+//                        $code_html = $code_html . "
+//                            <tr>
+//                                <td>". __(htmlspecialchars($enregistrement->nom), "nroy-localisation"). "</td>
+//                                <td>". "<img class='imagePreview' src='../../../".htmlspecialchars($enregistrement->photo)."'></td>
+//                                <td>". __($enregistrement->description, "nroy-localisation"). "</td>
+//                            </tr>";
+//                    }
+//                }
 
             $code_html .= "
                         </table>
