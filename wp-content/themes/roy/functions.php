@@ -273,6 +273,12 @@ function nroy_erreur_message_admin(){
         echo '</p></div>';
         unset($_SESSION['nroy_erreur_sql']);
     }
+    if (isset($_SESSION['nroy_message_succes'])) {
+        echo '<div class="notice notice-success is-dismissible"><p>';
+        _e($_SESSION['nroy_message_succes'], 'nroy-localisation');
+        echo '</p></div>';
+        unset($_SESSION['nroy_message_succes']);
+    }
 }
 add_action( 'admin_notices', 'nroy_erreur_message_admin' );
 

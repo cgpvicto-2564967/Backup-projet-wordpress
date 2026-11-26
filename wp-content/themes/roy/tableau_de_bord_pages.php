@@ -89,13 +89,6 @@ function nroy_creer_page_gestion()
                     <th><?php _e("Détails", "nroy-localisation"); ?></th>
                 </tr>
                 </thead>
-                <tfoot>
-                <tr>
-                    <th><?php _e("Nom", "nroy-localisation"); ?></th>
-                    <th><?php _e("Aperçu", "nroy-localisation"); ?></th>
-                    <th><?php _e("Détails", "nroy-localisation"); ?></th>
-                </tr>
-                </tfoot>
                 <tbody>
                 <?php
                 if ($iterateur == 0)
@@ -134,6 +127,13 @@ function nroy_creer_page_gestion()
 
                 ?>
                 </tbody>
+                <tfoot>
+                <tr>
+                    <th><?php _e("Nom", "nroy-localisation"); ?></th>
+                    <th><?php _e("Aperçu", "nroy-localisation"); ?></th>
+                    <th><?php _e("Détails", "nroy-localisation"); ?></th>
+                </tr>
+                </tfoot>
             </table>
             <br>
             <?php
@@ -165,11 +165,15 @@ function nroy_creer_page_gestion()
  *  <form method="POST" enctype="multipart/form-data">
  *  <input type="file" accept="image/*">
  *  move_uploaded_file($source, $destination);
+ *  $photo["tmp_name"] -> Emplacement temporaire sur le serveur
  */
 function nroy_creer_page_ajout()
 {
     ?>
         <form method="POST" enctype="multipart/form-data" action="<?php echo get_stylesheet_directory_uri(); ?>/enregistrer-oeuvre.php">
+            <?php // Création d'un nonce, on l'insère dans le formulaire
+            wp_nonce_field( 'nroy_ajout_oeuvre', 'nroy_nonce');
+            ?>
             <br>
             <label for="ajout_item_categorie"><?php _e("Catégorie: ", "nroy-localisation")?></label>
             <select id="ajout_item_categorie" name="ajout_item_categorie" required>

@@ -15,8 +15,7 @@ function nroy_items_shortcode(){
     $requete_personnages = "SELECT nom, photo, description, id, categorie_id
                 FROM $table_oeuvres
                 WHERE categorie_id = 1
-                ORDER BY id ASC
-                LIMIT 4";
+                ORDER BY id ASC";
     $resultat_personnages = $wpdb->get_results( $requete_personnages );
 
     $table_categories = $wpdb->prefix. 'nroy_categories';
@@ -29,15 +28,13 @@ function nroy_items_shortcode(){
     $requete_objets = "SELECT nom, photo, description, id, categorie_id
                 FROM $table_oeuvres
                 WHERE categorie_id = 2
-                ORDER BY id ASC
-                LIMIT 1";
+                ORDER BY id ASC";
     $resultat_objets = $wpdb->get_results( $requete_objets );
 
     $requete_environnements = "SELECT nom, photo, description, id, categorie_id
                 FROM $table_oeuvres
                 WHERE categorie_id = 3
-                ORDER BY id ASC
-                LIMIT 1";
+                ORDER BY id ASC";
     $resultat_environnements = $wpdb->get_results( $requete_environnements );
 
     // Vérification de l'erreur SQL
