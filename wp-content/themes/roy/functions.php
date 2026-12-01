@@ -279,6 +279,20 @@ function nroy_erreur_message_admin(){
         echo '</p></div>';
         unset($_SESSION['nroy_message_succes']);
     }
+
+    // Gestion des variables de session pour le modify du crud
+    if (isset($_SESSION['nroy_mise_a_jour_item_reussie'])) {
+        echo '<div class="notice notice-success is-dismissible"><p>';
+        _e($_SESSION['nroy_mise_a_jour_item_reussie'], 'nroy-localisation');
+        echo '</p></div>';
+        unset($_SESSION['nroy_mise_a_jour_item_reussie']);
+    }
+    if (isset($_SESSION['nroy_erreur_mise_a_jour_item'])) {
+        echo '<div class="notice notice-error is-dismissible"><p>';
+        _e($_SESSION['nroy_erreur_mise_a_jour_item'], 'nroy-localisation');
+        echo '</p></div>';
+        unset($_SESSION['nroy_erreur_mise_a_jour_item']);
+    }
 }
 add_action( 'admin_notices', 'nroy_erreur_message_admin' );
 

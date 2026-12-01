@@ -8,6 +8,25 @@
  */
 function nroy_creer_page_gestion()
 {
+    // Si variable de l'URL "action" existe et est "edit"
+    if ( isset( $_GET['action'] ) && $_GET['action'] == 'edit' ) {
+        // Si variable de l'URL "id" set
+        if ( isset( $_GET['id'] ) ) {
+            $id = $_GET['id'];
+            // On appelle la fonction du formulaire de modification
+            nroy_creer_page_edition( $id );
+            // Retour prématuré de la fonction on affiche seulement le formulaire d'édition.
+            // Car tout mettre le reste dans un if $afficher_liste c'est terrible...
+            return;
+        }
+        // Si on modifie mais qu'on modifie pas d'ID, erreur
+        else {
+            echo '<div class="notice notice-warning"><p>';
+            _e( "La provenance du lien d'édition semble poser problème.", "nroy-localisation" );
+            echo '</p></div>';
+        }
+    }
+
     global $title;
     global $wpdb;
     // Construit l'URL du formulaire d'ajout et affiche le bouton.
@@ -55,58 +74,73 @@ function nroy_creer_page_gestion()
         // Si on n'a pas d'erreurs SQL, afficher les résultat des selects
         if ($il_y_a_une_erreur == false)
         {
-        if ($nb_trucs_a_afficher != 0)
-        {
-        $iterateur = 1;
-        foreach( $resultat_categories as $categorie )
-        {
-            // Afficher les données içi:
-            ?>
-            <div><?php _e(htmlspecialchars($categorie->nom), "nroy-localisation"); ?></div>
-            <div><?php _e(htmlspecialchars($categorie->description), "nroy-localisation"); ?></div>
-            <table class="widefat">
-                <thead>
-                <tr>
-                    <th><?php _e("Nom", "nroy-localisation"); ?></th>
-                    <th><?php _e("Aperçu", "nroy-localisation"); ?></th>
-                    <th><?php _e("Détails", "nroy-localisation"); ?></th>
-                </tr>
-                </thead>
-                <tbody>
-                <?php
-                foreach($resultat_oeuvres as $enregistrement)
+            if ($nb_trucs_a_afficher != 0)
+            {
+            $iterateur = 1;
+                foreach( $resultat_categories as $categorie )
                 {
-                    if ($enregistrement->categorie_id == $categorie->id)
-                    {
-                        echo "<tr>";
-                        echo "<td>". __(htmlspecialchars($enregistrement->nom), "nroy-localisation"). "</td>";
-                        echo "<td>". "<img class='imagePreview' src='../../../".htmlspecialchars($enregistrement->photo)."'></td>";
-                        echo "<td>". __($enregistrement->description, "nroy-localisation"). "</td>";
-                        echo "</tr>";
-                    }
-                }
+                    // Afficher les données içi:
+                    ?>
+                    <div><?php _e(htmlspecialchars($categorie->nom), "nroy-localisation"); ?></div>
+                    <div><?php _e(htmlspecialchars($categorie->description), "nroy-localisation"); ?></div>
+                    <table class="widefat">
+                        <thead>
+                        <tr>
+                            <th><?php _e("Nom", "nroy-localisation"); ?></th>
+                            <th><?php _e("Aperçu", "nroy-localisation"); ?></th>
+                            <th><?php _e("Détails", "nroy-localisation"); ?></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <?php
+                        foreach($resultat_oeuvres as $enregistrement)
+                        {
+                            // https://akua.ca/cours/web2/programmation/tableau-bord-crud-liens/#fonction-de-rappel
+                            // chaîne au format https://mondomaine.com/wp-admin/admin.php?page=monprefixe_gestion&id=3&action=edit
+                            // ici, monprefixe_gestion est le SLUG de la page de gestion tel que défini dans le menu
+                            $url_edition = admin_url( "admin.php?page=nroy_gestion&id=$enregistrement->id&action=edit" );
+                            if ($enregistrement->categorie_id == $categorie->id)
+                            {
+                                echo "<tr>";
+                                echo "<td class='title column-title has-row-actions column-primary'>";
+                                echo "<strong>".__(htmlspecialchars($enregistrement->nom), "nroy-localisation")."</strong>";
 
-                ?>
-                </tbody>
-                <tfoot>
-                <tr>
-                    <th><?php _e("Nom", "nroy-localisation"); ?></th>
-                    <th><?php _e("Aperçu", "nroy-localisation"); ?></th>
-                    <th><?php _e("Détails", "nroy-localisation"); ?></th>
-                </tr>
-                </tfoot>
-            </table>
-            <br>
-            <?php
-            $iterateur = $iterateur + 1;
+                                // Ajout de l'option pour modifier un item
+                                echo "<div class='row-actions'>";
+                                echo "<span class='edit'><a href='$url_edition'>";
+                                _e( "Modifier", "nroy-localisation" );
+                                echo "</a></span> |";
+                                echo "</div>";
+
+                                echo "</td>";
+
+                                echo "<td>". "<img class='imagePreview' src='../../../".htmlspecialchars($enregistrement->photo)."'></td>";
+                                echo "<td>". __($enregistrement->description, "nroy-localisation"). "</td>";
+                                echo "</tr>";
+                            }
+                        }
+
+                        ?>
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <th><?php _e("Nom", "nroy-localisation"); ?></th>
+                            <th><?php _e("Aperçu", "nroy-localisation"); ?></th>
+                            <th><?php _e("Détails", "nroy-localisation"); ?></th>
+                        </tr>
+                        </tfoot>
+                    </table>
+                    <br>
+                    <?php
+                    $iterateur = $iterateur + 1;
+                }
             }
-        }
-        else
-        {
-            echo '<div class="notice notice-warning"><p>';
-            _e("Aucune donnée ne correspond aux critères demandés.", "nroy-localisation");
-            echo '</p></div>';
-        }
+            else
+            {
+                echo '<div class="notice notice-warning"><p>';
+                _e("Aucune donnée ne correspond aux critères demandés.", "nroy-localisation");
+                echo '</p></div>';
+            }
         }
         else
         {
@@ -166,5 +200,89 @@ function nroy_creer_page_ajout()
     <?php
 }
 
+
+function nroy_creer_page_edition($id)
+{
+    $nonce = wp_nonce_field( "nroy_edit_item", '_wpnonce', true, false );
+
+    // Faut faire un select de l'oeuvre par son ID et faut le nom de sa catégorie aussi
+    global $wpdb;
+    $erreurs_sql = [];
+    $table_oeuvres = $wpdb->prefix . 'nroy_oeuvres';
+    $table_categories = $wpdb->prefix.'nroy_categories';
+    $requete_oeuvre = "SELECT   $table_oeuvres.nom as oeuvre_nom,
+                                $table_oeuvres.photo as oeuvre_photo,
+                                $table_oeuvres.description as oeuvre_description,
+                                $table_oeuvres.id as oeuvre_id,
+                                $table_oeuvres.categorie_id as oeuvre_categorie_id,
+                                $table_categories.id as categorie_id,
+                                $table_categories.nom as categorie_nom
+                FROM $table_oeuvres
+                JOIN $table_categories ON $table_oeuvres.categorie_id = $table_categories.id
+                WHERE $table_oeuvres.id = $id";
+    $resultat_oeuvre = $wpdb->get_row( $requete_oeuvre );
+    array_push($erreurs_sql, $wpdb->last_error);
+
+    $resultat_categories = $wpdb->get_results("SELECT id, nom FROM $table_categories");
+    array_push($erreurs_sql, $wpdb->last_error);
+
+    echo "<form method='POST' action='".get_stylesheet_directory_uri()."/mettre-a-jour-oeuvre.php'>";
+    echo $nonce;
+        ?>
+        <input type="hidden" id="id" name="id" value="<?php echo $id; ?>" />
+        <?php
+
+
+        // Affichage des données du select pour vérification
+//        echo"<div>$resultat_oeuvre->oeuvre_nom</div>";
+//        echo"<div>$resultat_oeuvre->oeuvre_photo</div>";
+//        echo"<div>$resultat_oeuvre->oeuvre_description</div>";
+//        echo"<div>$resultat_oeuvre->oeuvre_id</div>";
+//        echo"<div>$resultat_oeuvre->oeuvre_categorie_id</div>";
+//        echo"<div>$resultat_oeuvre->categorie_id</div>";
+//        echo"<div>$resultat_oeuvre->categorie_nom</div>";
+
+        ?>
+        <label for="nom">
+            <?php _e("Description", "nroy-localisation"); ?>
+        </label>
+        <input
+                type="text"
+                id="nom"
+                name="nom"
+                maxlength="50"
+                value="<?php echo esc_attr($resultat_oeuvre->oeuvre_nom); ?>"
+                required
+        />
+        <label for="description">
+            <?php _e("Description", "nroy-localisation"); ?>
+        </label>
+
+        <textarea
+                id="description"
+                name="description"
+                maxlength="1023"
+                required
+        ><?php
+            // esc_textarea provient de l'IA
+            echo esc_textarea($resultat_oeuvre->oeuvre_description); ?></textarea>
+
+        <label for="categorie_id">
+            <?php _e("Catégorie", "nroy-localisation"); ?>
+        </label>
+        <select id="categorie_id" name="categorie_id" required>
+            <?php foreach ($resultat_categories as $categorie) { ?>
+                <option value="<?php echo $categorie->id; ?>">
+                    <?php echo esc_html($categorie->nom); ?>
+                </option>
+            <?php } ?>
+        </select>
+        <?php
+
+
+    echo "<button type='submit'>Modifier</button>";
+
+    echo "</form>";
+}
 
 ?>
