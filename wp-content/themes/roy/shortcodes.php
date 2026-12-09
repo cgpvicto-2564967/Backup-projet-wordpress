@@ -169,4 +169,122 @@ function nroy_message_succes(){
 
 add_shortcode('nroymessagesucces', 'nroy_message_succes');
 
+
+// AJAX #1. ON CRÉE LE SHORTCODE QUI AFFICHE LE FORMULAIRE AVEC LE SELECT DE AJAX
+function nroy_ajax(){
+    $provinces = [
+        "Alberta",
+        "Colombie-Britanique",
+        "Île-du-Prince-Édouard",
+        "Manitoba",
+        "Nouveau-Brunswick",
+        "Nouvelle-Écosse",
+        "Nunavut",
+        "Ontario",
+        "Québec",
+        "Saskatchewan",
+        "Terre-Neuve-et-Labrador",
+        "Territoires du Nord-Ouest",
+        "Yukon"
+    ];
+
+    $code_html = "";
+    $code_html .= "
+
+    <form>
+        <label for='nomComplet'>".__("Nom :", "nroy-localisation")."</label>
+        <input id='nomComplet' name='nomComplet' type='text' required>
+
+        <label for='province'>".__("Province :", "nroy-localisation")."</label>
+        <select id='province' name='province'>";
+            foreach($provinces as $province)
+            {
+                $code_html .= "<option value='$province'>$province</option>";
+            };
+        $code_html .="
+        </select>
+
+        <label for='ville'>".__("Ville :", "nroy-localisation")."</label>
+        <select id='ville' name='ville'></select>
+
+        <label for='numeroCivique'>".__("Numéro civique :", "nroy-localisation")."</label>
+        <input id='numeroCivique' name='numeroCivique' type='number'>
+    </form>
+
+
+    ";
+
+    return $code_html;
+}
+
+add_shortcode('nroyajax', 'nroy_ajax');
+
+
+
+function nroy_shortcode_chat() {
+    $code_html = '';
+    // Clé API dans courriel: 2564967@etudiant.cegepvicto.ca
+    $url = 'https://api.thecatapi.com/v1/images/search?api_key=live_hH12UGN2fmvHOpaQ1rdKQLmxatCQnT4xdivAwaDb8zSjahJaVIFrrFA4rZg6GXaW';
+
+    // appel du service Web
+    $response = wp_remote_get( $url );
+
+    // réagit en cas d'erreur
+    if ( is_wp_error( $response ) ) {
+        $message = __( "Un problème nous empêche d'afficher l'image.", "nroy-localisation" );
+        $code_html .= "<div class='messageerreur'>$message</div>";
+//        nroy_log_debug( $response->get_error_message() );
+    } else {
+        // traite la réponse
+        $body = json_decode( wp_remote_retrieve_body( $response ) );
+        //monprefixe_log_debug( $body );
+
+        if ( $response['response']['code'] != 200 ) {
+            $code_html .= "<div class='messageerreur'>" . __( "Un problème nous empêche d'afficher l'image.", "nroy-localisation" ) . "</div>";
+            // ce service Web est conçu pour retourner directement un objet avec le message d'erreur lorsqu'il ne peut pas retrouver l'image
+//            nroy_log_debug( $body->message );
+        } else {
+            $url_image = $body[0]->url;
+            $code_html .= "<img class='imagearticle' src='$url_image' alt='chat'>";
+        }
+    }
+
+    return $code_html;
+}
+
+add_shortcode('nroyshortcodechat', 'nroy_shortcode_chat');
+
+
+
+function nroy_chuck_norris() {
+    $code_html = '';
+    // https://api.chucknorris.io/
+    $url = 'https://api.chucknorris.io/jokes/random';
+
+    $response = wp_remote_get( $url );
+
+
+
+    // ATTENTION: Code paste de l'API du chat. Il se peut que ça ne fonctionnes pas.
+    // réagit en cas d'erreur
+    if ( is_wp_error( $response ) ) {
+        $message = __( "Un problème nous empêche d'afficher l'image.", "nroy-localisation" );
+        $code_html .= "<div class='messageerreur'>$message</div>";
+//        nroy_log_debug( $response->get_error_message() );
+    } else {
+        // traite la réponse
+        $body_json = wp_remote_retrieve_body( $response );
+
+        $body = json_decode( $body_json );
+
+        $joke = $body->value;
+        $code_html = $joke;
+    }
+
+    return $code_html;
+}
+
+
+add_shortcode('nroychucknorris', 'nroy_chuck_norris');
+
 ?>

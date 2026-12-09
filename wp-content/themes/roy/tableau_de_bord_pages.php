@@ -99,6 +99,10 @@ function nroy_creer_page_gestion()
                             // chaîne au format https://mondomaine.com/wp-admin/admin.php?page=monprefixe_gestion&id=3&action=edit
                             // ici, monprefixe_gestion est le SLUG de la page de gestion tel que défini dans le menu
                             $url_edition = admin_url( "admin.php?page=nroy_gestion&id=$enregistrement->id&action=edit" );
+                            // chaîne au format https://mondomaine.com/wp-content/themes/monthemeenfant/supprimer-item.php?id=3
+                            $url_suppression = get_stylesheet_directory_uri() . "/supprimer-oeuvre.php?id=$enregistrement->id";
+                            // chaîne au format https://mondomaine.com/wp-content/themes/monthemeenfant/supprimer-item.php?id=3&_wpnonce=95b1af2ea2
+                            $url_suppression_protege = wp_nonce_url( $url_suppression, "supprimer_oeuvre_$enregistrement->id" );
                             if ($enregistrement->categorie_id == $categorie->id)
                             {
                                 echo "<tr>";
@@ -110,6 +114,9 @@ function nroy_creer_page_gestion()
                                 echo "<span class='edit'><a href='$url_edition'>";
                                 _e( "Modifier", "nroy-localisation" );
                                 echo "</a></span> |";
+                                echo "<span class='trash'><a href='$url_suppression_protege' class='submitdelete'>";
+                                _e( "Corbeille", "nroy-localisation" );
+                                echo "</a></span>";
                                 echo "</div>";
 
                                 echo "</td>";

@@ -293,6 +293,42 @@ function nroy_erreur_message_admin(){
         echo '</p></div>';
         unset($_SESSION['nroy_erreur_mise_a_jour_item']);
     }
+
+    // Gestion des variables de session pour le delete du crud (supprimer-oeuvre.php)
+    if (isset($_SESSION['nroy_suppression_item_reussie']))
+    {
+        if ($_SESSION['nroy_suppression_item_reussie'] == true)
+        {
+            echo '<div class="notice notice-success is-dismissible"><p>';
+            _e("Succès lors de la suppression de l'item.", 'nroy-localisation');
+            echo '</p></div>';
+            unset($_SESSION['nroy_suppression_item_reussie']);
+        }
+        elseif ($_SESSION['nroy_suppression_item_reussie'] == false)
+        {
+            echo '<div class="notice notice-error is-dismissible"><p>';
+            _e("Erreur lors de la suppression de l'item.", 'nroy-localisation');
+            echo '</p></div>';
+            unset($_SESSION['nroy_suppression_item_reussie']);
+        }
+    }
+    if (isset($_SESSION['nroy_nonce_lien_valide']))
+    {
+        if ($_SESSION['nroy_nonce_lien_valide'] == true)
+        {
+            echo '<div class="notice notice-success is-dismissible"><p>';
+            _e("Nonce valide lors de la suppression de l'item.", 'nroy-localisation');
+            echo '</p></div>';
+            unset($_SESSION['nroy_nonce_lien_valide']);
+        }
+        elseif ($_SESSION['nroy_nonce_lien_valide'] == false)
+        {
+            echo '<div class="notice notice-error is-dismissible"><p>';
+            _e("Nonce invalide lors de la suppression de l'item.", 'nroy-localisation');
+            echo '</p></div>';
+            unset($_SESSION['nroy_nonce_lien_valide']);
+        }
+    }
 }
 add_action( 'admin_notices', 'nroy_erreur_message_admin' );
 
@@ -311,3 +347,28 @@ function nroy_charger_css_js_admin() {
 }
 
 add_action( 'admin_enqueue_scripts', 'nroy_charger_css_js_admin' );
+
+
+
+
+/**
+ * Charge les scripts et feuilles de style propres au thème.
+ * @author Christiane Lagacé <christiane.lagace@hotmail.com>
+ *
+ * Utilisation : add_action('wp_enqueue_scripts', 'monprefixe_charger_css_js_web');
+ */
+// AJAX #2; SI ON RENCONTRE LE SHORTCODE 'nroyajax', LOADER LE JAVASCRIPT
+// ET LUI ENVOYER LA VARIABLE 'nroyUrlThemeEnfant'
+function nroy_charger_css_js_web() {
+    global $post;
+
+    // charge les fichiers seulement si le shortcode est utilisé sur la page
+    if ( has_shortcode( $post->post_content, 'nroyajax' )) {
+
+        wp_enqueue_script( 'nroyshortcodes', get_stylesheet_directory_uri() . '/js/appel-ajax.js' );
+
+        $javascript_a_injecter = 'const nroyUrlThemeEnfant = "' . get_stylesheet_directory_uri() . '";';
+        wp_add_inline_script( 'nroyshortcodes', $javascript_a_injecter, 'before' );
+    }
+}
+add_action('wp_enqueue_scripts', 'nroy_charger_css_js_web');
