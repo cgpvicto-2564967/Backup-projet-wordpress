@@ -7,7 +7,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: GlotPress/4.0.1\n"
+"X-Generator: GlotPress/4.1.0\n"
 "Language: pt\n"
 "Project-Id-Version: Blocksy Companion Pro\n"
 
@@ -7687,7 +7687,7 @@ msgstr "Rever encomenda antes dos conteúdos do carrinho"
 
 #: framework/premium/features/content-blocks/hooks-manager.php:897
 msgid "Review order after cart contents"
-msgstr "Rever encomenda depois dos conte��dos do carrinho"
+msgstr "Rever encomenda depois dos conteúdos do carrinho"
 
 #: framework/premium/features/content-blocks/hooks-manager.php:901
 msgid "Review order before order total"

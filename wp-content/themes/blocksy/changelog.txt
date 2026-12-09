@@ -1,3 +1,73 @@
+2.1.64: 2026-12-03
+- Improvement: Checkout page - prevent the classic checkout from freezing when its session nonce expires
+- Improvement: Header menu - refactor the responsive desktop menu to improve performance and resizing
+- Improvement: Multilingual - add a generic integration API for any translation plugin
+- Improvement: Search results - show the search term as plain text
+
+2.1.63: 2026-11-26
+- Improvement: Images - validate the posts slider ratio and image attribute values
+- Improvement: Imports - skip Blocksy options that cannot be fully checked
+- Improvement: Live search - load WooCommerce results faster when showing product prices or stock status
+- Improvement: Preserve the page’s scroll position when navigating back or forward in Safari on iOS
+- Improvement: Single product - prevent quantity buttons from appearing without a quantity field after selecting a variation
+- Improvement: Typography - correctly display font source badges in the Customizer across languages
+- Improvement: WooCommerce grouped products - keep child product buttons at a consistent height with single-line labels
+- Fix: Pagination module - correctly apply the Border Radius option to page numbers and Next/Prev links
+- Fix: Search - correctly display parent categories in the “Taxonomy Filter” dropdown when only their subcategories contain products
+
+2.1.62: 2026-11-12
+- Improvement: Customizer - improve option permissions, Reset Options and color palette validation
+- Improvement: Mini cart - make sure add to cart errors and the empty cart notice are displayed correctly with WooCommerce 11.3
+- Improvement: Update mini-cart template for compatibility with latest WooCommerce version
+- Improvement: WooCommerce - improve handling of product gallery and product reviews settings
+- Fix: Entity picker - correctly display and search taxonomy terms when multiple post types share the same taxonomy
+
+2.1.61: 2026-10-29
+- Improvement: About Me block - show only users with published content
+- Improvement: Cards Reveal Effect - improve staggered animations for larger groups of cards
+- Improvement: Cart page - improve compatibility with WooCommerce 11.3
+- Improvement: Customizer - improve mobile and tablet preview sizes to better reflect real devices
+- Improvement: Customizer colors - correctly apply HEX values with leading or trailing spaces
+- Improvement: Search - validate post type and taxonomy filter parameters
+- Improvement: WooCommerce notices - prevent icons from overlapping text on small screens in RTL languages
+
+2.1.60: 2026-10-15
+- Improvement: Block editor - make theme typography and colors easier to override with block styles
+- Improvement: Customizer - improve handling of custom labels and colors
+- Improvement: Dashboard - improve validation of admin requests
+- Improvement: Imports - improve handling of imported post options
+- Improvement: Post Options - improve permission checks when editing posts
+- Improvement: WooCommerce - improve validation for wishlist, waitlist and reviews
+
+2.1.59: 2026-10-08
+- Improvement: Cart & checkout page - match coupon input and button heights and properly align validation messages
+- Improvement: Custom Fonts and Local Google Fonts - make sure font settings are properly sanitized and only administrators can manage extensions
+- Improvement: Local Google Fonts - correctly display font previews in typography controls
+- Improvement: Single product - add to cart button and quantity input improvements
+- Improvement: Typography - correctly update the letter spacing revert button state
+- Fix: Header/Footer builder - allow scripts and styles in Text and Copyright elements for unfiltered_html authors
+
+2.1.58: 2026-10-01
+- Improvement: Advanced Posts block - correctly autoplay carousel slides on RTL websites
+- Improvement: Breadcrumbs - properly sanitize custom CSS classes and color values in the Breadcrumbs block
+- Improvement: Cart header element - prevent unwanted cart page redirects when opening the dropdown on touch devices
+- Improvement: Contact Info - properly sanitize entry title and content in the block and Header/Footer builder items
+- Improvement: Correctly reset option values on the first click after editing an input
+- Improvement: Customizer - prevent extra spacing above Elementor page content in the live preview
+- Improvement: Header Builder - properly escape custom element labels and text in the header and Account element
+- Improvement: Header Cart element - correctly update after adding products from the Product Collection block
+- Improvement: Header and footer builder - properly sanitize HTML and Copyright element content saved by users without the `unfiltered_html` capability
+- Improvement: Header/Footer builder - normalize copyright and cloned HTML fields on save and render
+- Improvement: Search - correctly display custom placeholders and category filter labels that contain quotes or special characters
+- Improvement: Smarter theme image loading across the site with native WordPress optimization
+- Improvement: Sticky sidebar - prevent header styles from applying unwanted transitions
+- Improvement: Variation Swatches - add a filter to lower the inline variations threshold on product cards separately from the single product page
+- Improvement: WooCommerce - correctly display selected variation attributes in cart, mini-cart, and checkout item names with WooCommerce 11.2
+- Improvement: WooCommerce Cart and Checkout blocks - keep the header Cart element in sync without reloading the page
+- Improvement: WooCommerce checkout - correctly redirect to the cart page when the cart becomes empty
+- Improvement: WooCommerce product CSV import - properly sanitize the Blocksy Variation Images column before saving
+- Fix: Logo elements - correctly display SVG logos with embedded images when the “Inline SVG File” option is enabled
+
 2.1.57: 2026-09-10
 - Improvement: Dynamic Data block - improve "Cover" sizing and image editor previews
 - Improvement: Header - improve inline SVG logo handling
